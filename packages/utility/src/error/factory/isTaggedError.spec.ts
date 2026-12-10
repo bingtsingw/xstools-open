@@ -5,13 +5,13 @@ import { isTaggedError } from './isTaggedError';
 // --- 模拟 Pkg A 的定义 ---
 const Base_A = createTaggedError<string>('BASE_TAG');
 class HttpError_A extends Base_A {
-  public override readonly _tag = 'HTTP' as const;
+  public override readonly _tag = 'HTTP';
   static {
     (this.prototype as any)._tag = 'HTTP';
   }
 }
 class NotFound_A extends Base_A {
-  public override readonly _tag = '404' as const;
+  public override readonly _tag = '404';
   static {
     (this.prototype as any)._tag = '404';
   }
@@ -20,13 +20,13 @@ class NotFound_A extends Base_A {
 // --- 模拟 Pkg B 的定义 (逻辑完全一致，但内存引用不同) ---
 const Base_B = createTaggedError<string>('BASE_TAG');
 class HttpError_B extends Base_B {
-  public override readonly _tag = 'HTTP' as const;
+  public override readonly _tag = 'HTTP';
   static {
     (this.prototype as any)._tag = 'HTTP';
   }
 }
 class NotFound_B extends Base_B {
-  public override readonly _tag = '404' as const;
+  public override readonly _tag = '404';
   static {
     (this.prototype as any)._tag = '404';
   }
